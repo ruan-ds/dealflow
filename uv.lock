@@ -263,6 +263,7 @@ source = { editable = "." }
 dependencies = [
     { name = "beautifulsoup4" },
     { name = "google-auth" },
+    { name = "google-auth-oauthlib" },
     { name = "gspread" },
     { name = "python-dotenv" },
     { name = "regex" },
@@ -274,6 +275,7 @@ dependencies = [
 requires-dist = [
     { name = "beautifulsoup4", specifier = ">=4.15.0" },
     { name = "google-auth", specifier = ">=2.56.3" },
+    { name = "google-auth-oauthlib", specifier = ">=1.4.0" },
     { name = "gspread", specifier = ">=6.2.1" },
     { name = "python-dotenv", specifier = ">=1.2.2" },
     { name = "regex", specifier = ">=2026.7.19" },

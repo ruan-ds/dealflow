@@ -1,5 +1,6 @@
 import os
 from datetime import datetime
+from pathlib import Path
 
 from dotenv import load_dotenv
 from zoneinfo import ZoneInfo
@@ -8,15 +9,29 @@ from zoneinfo import ZoneInfo
 load_dotenv()
 
 
+def get_required_path(value: str | None) -> Path:
+    if not value:
+        raise EnvironmentError(
+            "Caminho obrigatório não configurado."
+        )
+
+    return Path(value)
+
+
 # Telegram
-TELEGRAM_API_ID = os.getenv("TELEGRAM_API_ID")
-TELEGRAM_API_HASH = os.getenv("TELEGRAM_API_HASH")
-TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
+TELEGRAM_API_ID: str | None = os.getenv("TELEGRAM_API_ID")
+TELEGRAM_API_HASH: str | None = os.getenv("TELEGRAM_API_HASH")
+TELEGRAM_BOT_TOKEN: str | None = os.getenv("TELEGRAM_BOT_TOKEN")
 
 
 # Google Sheets
-GOOGLE_SHEETS_ID = os.getenv("GOOGLE_SHEETS_ID")
-GOOGLE_SERVICE_ACCOUNT_FILE = os.getenv("GOOGLE_SERVICE_ACCOUNT_FILE")
+GOOGLE_SHEETS_ID: str | None = os.getenv("GOOGLE_SHEETS_ID")
+
+GOOGLE_TOKEN_FILE: Path = get_required_path(
+    os.getenv("GOOGLE_TOKEN_FILE"))
+
+GOOGLE_CLIENT_SECRET_FILE: Path = get_required_path(
+    os.getenv("GOOGLE_CLIENT_SECRET_FILE"))
 
 
 # Timezone
