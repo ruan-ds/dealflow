@@ -1,25 +1,38 @@
-# Environment items
+# Environment variables
 .env
 .env.*
 !.env.example
 
-*.venv
-*.geany
+# Credentials and sensitive files
+*.json
+*.session
+*.session-journal
+
+# Local generated files
+credentials/
+
+# Virtual environments
+.venv/
+*.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Package / tooling cache
+.ruff_cache/
 .python-version
 
-# Database
+# Databases
 *.db
 
-# Temporary scripts
-test.py
+# Logs
+*.log
 
-# IDE
+# IDEs and editors
 .vscode/
 .idea/
-__pycache__/
-*py[cod]
+*.geany
 
-# Development files
-*.log
-.ruff_cache/
-*.json
+# Temporary files
+test.py

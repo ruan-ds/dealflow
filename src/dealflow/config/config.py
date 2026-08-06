@@ -17,15 +17,32 @@ def get_required_path(value: str | None) -> Path:
 
     return Path(value)
 
+def get_required_env(name: str) -> str:
+    value = os.getenv(name)
+
+    if not value:
+        raise EnvironmentError(
+            f"Variável de ambiente '{name}' não configurada."
+        )
+
+    return value
+
 
 # Telegram
-TELEGRAM_API_ID: str | None = os.getenv("TELEGRAM_API_ID")
-TELEGRAM_API_HASH: str | None = os.getenv("TELEGRAM_API_HASH")
+TELEGRAM_API_ID: int = int(os.getenv("TELEGRAM_API_ID") or "0")
+TELEGRAM_API_HASH: str = get_required_env("TELEGRAM_API_HASH")
 TELEGRAM_BOT_TOKEN: str | None = os.getenv("TELEGRAM_BOT_TOKEN")
+
+TARGET_GROUP: int = int(os.getenv("TARGET_GROUP") or "0")
+SOURCE_GROUPS: list[int] = [
+    int(group.strip())
+    for group in os.getenv("SOURCE_GROUPS", "").split(",")
+    if group.strip()
+]
 
 
 # Google Sheets
-GOOGLE_SHEETS_ID: str | None = os.getenv("GOOGLE_SHEETS_ID")
+GOOGLE_SHEETS_ID: str = get_required_env("GOOGLE_SHEETS_ID")
 
 GOOGLE_TOKEN_FILE: Path = get_required_path(
     os.getenv("GOOGLE_TOKEN_FILE"))
