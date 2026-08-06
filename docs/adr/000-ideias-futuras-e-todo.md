@@ -10,16 +10,48 @@ Manter um ADR-000 vivo com itens curtos e acionáveis. Priorizar esclarecimento 
 
 ### Funcionalidades já implementadas
 
-O projeto tem a base arquitetural inicial planejada, mas ainda não há recursos completamente implementados em produção. A documentação futura deve registrar as entregas à medida que forem concluídas.
+O projeto já possui uma base funcional para a camada de ingestão:
+
+#### Integração inicial com Google Sheets
+
+- persistência funcional do MVP via Google Sheets;
+- autenticação por OAuth 2.0 com reutilização automática do `token.json`;
+- camada de storage separada em autenticação e acesso à planilha.
+
+#### Integração inicial com Telegram
+
+- integração inicial com o Telegram via Telethon;
+- autenticação via `TELEGRAM_API_ID` e `TELEGRAM_API_HASH`.
+
+#### Cliente Telegram encapsulado
+
+- cliente Telegram encapsulado em [src/dealflow/bot/client.py](src/dealflow/bot/client.py);
+- configuração centralizada para a criação do cliente.
+
+#### Validação de conexão e descoberta de fontes
+
+- validação de conexão e listagem de grupos/canais acessíveis;
+- identificação de fontes de promoções para uso futuro em `SOURCE_GROUPS`.
+
+#### Sessão persistente do Telethon
+
+- sessão persistente criada em `dealflow.session`;
+- suporte ao fluxo de primeiro login e reuso da sessão.
+
+Essas mudanças são justificadas e documentadas em:
+
+- [docs/adr/003-persistencia-google-sheets-oauth.md](docs/adr/003-persistencia-google-sheets-oauth.md)
+- [docs/adr/004-integracao-telegram-telethon.md](docs/adr/004-integracao-telegram-telethon.md)
 
 ### TODO
 
 As próximas melhorias planejadas para o projeto são:
 
-#### Integrar Telegram com Telethon
+#### Finalizar a integração com Telegram
 
-- Implementar cliente Telegram básico e autenticação (bot/usuário);
-- Conectar leitura de mensagens em grupos e canais.
+- implementar o listener de mensagens;
+- definir e preencher `SOURCE_GROUPS` com os canais identificados;
+- preparar o fluxo de recebimento de mensagens para o próximo estágio.
 
 #### Criar execução e logging inicial
 
