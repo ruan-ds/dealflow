@@ -17,4 +17,5 @@ async def main():
                 )
 
 
-asyncio.run(main())
+def test_telegram_dialogs():
+    asyncio.run(main())

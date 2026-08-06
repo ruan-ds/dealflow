@@ -13,4 +13,5 @@ async def main():
         print(me.first_name)
 
 
-asyncio.run(main())
+def test_telegram_connection():
+    asyncio.run(main())
