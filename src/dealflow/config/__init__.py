@@ -5,6 +5,7 @@ from .config import (
     GOOGLE_CLIENT_SECRET_FILE,
     TELEGRAM_API_ID,
     TELEGRAM_API_HASH,
+    SOURCE_GROUPS,
 )
 
 __all__ = [
@@ -14,4 +15,5 @@ __all__ = [
     "GOOGLE_CLIENT_SECRET_FILE",
     "TELEGRAM_API_ID",
     "TELEGRAM_API_HASH",
+    "SOURCE_GROUPS",
     ]

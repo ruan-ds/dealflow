@@ -83,7 +83,7 @@ O sistema gera registros como:
 ```json
 {
   "nome": "Produto Exemplo",
-  "valor": 99.90,
+  "valor": 99.9,
   "cupom": "PROMO10",
   "data": "2026-08-06T12:00:00",
   "link_item": "https://example.com/produto",
