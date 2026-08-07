@@ -6,6 +6,7 @@ from .config import (
     TELEGRAM_API_ID,
     TELEGRAM_API_HASH,
     SOURCE_GROUPS,
+    KEYWORDS,
 )
 
 __all__ = [
@@ -16,4 +17,5 @@ __all__ = [
     "TELEGRAM_API_ID",
     "TELEGRAM_API_HASH",
     "SOURCE_GROUPS",
+    "KEYWORDS",
     ]

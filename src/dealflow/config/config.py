@@ -1,3 +1,4 @@
+import json
 import os
 from datetime import datetime
 from pathlib import Path
@@ -49,6 +50,14 @@ GOOGLE_TOKEN_FILE: Path = get_required_path(
 
 GOOGLE_CLIENT_SECRET_FILE: Path = get_required_path(
     os.getenv("GOOGLE_CLIENT_SECRET_FILE"))
+
+
+# Palavras-chave do usuário
+KEYWORDS_PATH: Path = get_required_path(
+    os.getenv("KEYWORDS_PATH"))
+
+with KEYWORDS_PATH.open(encoding="utf-8") as file:
+    KEYWORDS: list[str] | None = json.load(file)["keywords"]
 
 
 # Timezone

@@ -18,8 +18,9 @@ A arquitetura foi organizada em módulos independentes para facilitar manutenç�
 ## Funcionalidades
 
 - Captura de mensagens de promoções no Telegram
+- Parser inicial com validação em cascata por keyword, preço e link
 - Extração de dados estruturados (preço, cupom, links)
-- Filtros iniciais de palavra-chave e duplicidade
+- Filtros configuráveis por palavra-chave e delegação de regras
 - Persistência em Google Sheets para validação manual
 - Estrutura modular para expansão futura
 
