@@ -44,11 +44,22 @@ O projeto já possui uma base funcional para a camada de ingestão:
 - sessão persistente criada em `dealflow.session`;
 - suporte ao fluxo de primeiro login e reuso da sessão.
 
+#### Parser inicial validado
+
+- parser inicial implementado em [src/dealflow/scraper/parser.py](src/dealflow/scraper/parser.py);
+- regras de aprovação progressivas definidas em [src/dealflow/filters/rules.py](src/dealflow/filters/rules.py);
+- palavras-chave carregadas por configuração externa em [src/dealflow/config/config.py](src/dealflow/config/config.py);
+- dataset de mensagens versionável criado em `tests/fixtures/messages.txt` para análise e testes;
+- arquitetura de validação em cascata definida para separar aprovação e extração;
+- decisão documentada de usar IA para extração futura de cupons.
+
 Essas mudanças são justificadas e documentadas em:
 
 - [docs/adr/003-persistencia-google-sheets-oauth.md](docs/adr/003-persistencia-google-sheets-oauth.md)
 - [docs/adr/004-integracao-telegram-telethon.md](docs/adr/004-integracao-telegram-telethon.md)
 - [docs/adr/005-listener-telegram.md](docs/adr/005-listener-telegram.md)
+- [docs/adr/007-parser-validacao-cascata.md](docs/adr/007-parser-validacao-cascata.md)
+- [docs/adr/008-parser-estrategia-cascata-e-ia-cupons.md](docs/adr/008-parser-estrategia-cascata-e-ia-cupons.md)
 
 ### TODO
 
@@ -65,12 +76,6 @@ As próximas melhorias planejadas para o projeto são:
 - Criar `main.py` como ponto de entrada;
 - Configurar logger para debug e produção;
 - Definir fluxo de inicialização dos módulos.
-
-#### Implementar parser inicial de promoções
-
-- Extrair preço, links e cupons de mensagens;
-- Produzir entidades `Deal` consistentes;
-- Manter parser expansível para novos formatos.
 
 #### Adicionar persistência em Google Sheets
 
