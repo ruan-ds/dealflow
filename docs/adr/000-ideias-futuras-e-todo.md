@@ -33,6 +33,12 @@ O projeto já possui uma base funcional para a camada de ingestão:
 - validação de conexão e listagem de grupos/canais acessíveis;
 - identificação de fontes de promoções para uso futuro em `SOURCE_GROUPS`.
 
+#### Listener de mensagens validado
+
+- listener executado com sucesso em ambiente real;
+- captura de mensagens provenientes de múltiplos grupos/canais configurados;
+- armazenamento de exemplos reais em `tests/fixtures/messages.txt` para uso futuro no parser.
+
 #### Sessão persistente do Telethon
 
 - sessão persistente criada em `dealflow.session`;
@@ -42,6 +48,7 @@ Essas mudanças são justificadas e documentadas em:
 
 - [docs/adr/003-persistencia-google-sheets-oauth.md](docs/adr/003-persistencia-google-sheets-oauth.md)
 - [docs/adr/004-integracao-telegram-telethon.md](docs/adr/004-integracao-telegram-telethon.md)
+- [docs/adr/005-listener-telegram.md](docs/adr/005-listener-telegram.md)
 
 ### TODO
 
