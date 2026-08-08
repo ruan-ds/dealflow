@@ -42,7 +42,12 @@ SOURCE_GROUPS: list[int] = [
 ]
 
 
-# Google Sheets
+# Google
+
+GOOGLE_GEMINI_API_KEY: str = get_required_env("GOOGLE_GEMINI_API_KEY")
+
+GOOGLE_GEMINI_MODEL: str = get_required_env("GOOGLE_GEMINI_MODEL")
+
 GOOGLE_SHEETS_ID: str = get_required_env("GOOGLE_SHEETS_ID")
 
 GOOGLE_TOKEN_FILE: Path = get_required_path(

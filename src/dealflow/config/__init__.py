@@ -7,6 +7,8 @@ from .config import (
     TELEGRAM_API_HASH,
     SOURCE_GROUPS,
     KEYWORDS,
+    GOOGLE_GEMINI_API_KEY,
+    GOOGLE_GEMINI_MODEL,
 )
 
 __all__ = [
@@ -18,4 +20,6 @@ __all__ = [
     "TELEGRAM_API_HASH",
     "SOURCE_GROUPS",
     "KEYWORDS",
+    "GOOGLE_GEMINI_API_KEY",
+    "GOOGLE_GEMINI_MODEL",
     ]

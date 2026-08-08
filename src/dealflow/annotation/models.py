@@ -5,7 +5,7 @@ from datetime import datetime
 @dataclass
 class Deal:
     nome: str
-    preco: float | None
+    preco: str
     cupom: str | None
     data: datetime
     link_item: str

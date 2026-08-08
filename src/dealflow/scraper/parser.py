@@ -1,5 +1,8 @@
 import re
 
+from .ai_coupon_parser import (
+    extract_coupons_from_message
+)
 from dealflow.annotation import Deal
 from dealflow.config import now_sp
 
@@ -44,30 +47,31 @@ class Parser:
 
         return None
 
-    def extract_price(self, text: str) -> float | None:
+  
+    def extract_price(self, text: str) -> str | None:
+        text = re.sub(r"\s+", "", text)
+
         match = re.search(
-            r"r\s*(?:\$|s)?\s*\d+(?:[.,]\d+)?",
+            r"r(?:\$|s)([\d.,]+)",
             text,
+            flags=re.IGNORECASE,
         )
 
         if not match:
             return None
 
-        value = match.group(0)
-
-        value = re.sub(
-            r"[^\d,.]",
-            "",
-            value,
-        )
-
-        if "," in value:
-            value = value.replace(".", "")
-            value = value.replace(",", ".")
-
-        return float(value)
+        return match.group(1).replace(".", "")
+    
 
     def extract_link(self, text: str) -> str | None:
+        markdown_match = re.search(
+            r"\[https?://[^\]]+\]\((https?://[^)]+)\)",
+            text,
+        )
+
+        if markdown_match:
+            return markdown_match.group(1)
+
         match = re.search(
             r"https?://\S+",
             text,
@@ -107,13 +111,16 @@ class Parser:
 
         link = self.extract_link(message)
 
+        cupons = extract_coupons_from_message(message)
+        cupom = ", ".join(cupons) if cupons else None
+
         if nome is None or preco is None or link is None:
             return None
 
         return Deal(
             nome=nome,
             preco=preco,
-            cupom=None,
+            cupom=cupom,
             data=now_sp(),
             link_item=link,
             link_cupom=None,

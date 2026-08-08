@@ -20,6 +20,8 @@ A arquitetura foi organizada em módulos independentes para facilitar manutenç�
 - Captura de mensagens de promoções no Telegram
 - Parser inicial com validação em cascata por keyword, preço e link
 - Extração de dados estruturados (preço, cupom, links)
+- Preparação de cupons como etapa futura de IA especializada
+- Dataset versionável de mensagens para refinar o parser e testes
 - Filtros configuráveis por palavra-chave e delegação de regras
 - Persistência em Google Sheets para validação manual
 - Estrutura modular para expansão futura
@@ -44,6 +46,8 @@ O sistema separa responsabilidades em camadas:
 - `filters`: validação de promoções;
 - `storage`: persistência dos registros;
 - `annotation`: definição da entidade `Deal`.
+
+O parser trabalha com normalização e extração de campos essenciais, enquanto a validação em cascata descarta ruído antes de criar um `Deal`.
 
 ## Requisitos
 
