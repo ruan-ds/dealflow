@@ -2,22 +2,24 @@
 
 ## Contexto
 
-A fase de implementação do Parser exigiu transformar o histórico de mensagens coletadas em regras de extração práticas. Com o listener em funcionamento e o dataset versionável em `tests/fixtures/messages.txt`, foi possível entender melhor os formatos reais de publicações em diferentes grupos.
+A fase de desenvolvimento do parser foi o momento em que o projeto saiu da tentativa de interpretar todas as mensagens como um texto único e passou a construir uma estratégia baseada em dados reais.
 
-A análise mostrou que não existia um único padrão de postagem: cada grupo tinha seu próprio "dialeto", com variações de blocos de preço, cupom, links, emojis, listas de produtos, avisos de esgotado, conteúdos institucionais e outros ruídos.
+O listener continuou coletando mensagens, e uma rotina de histórico foi criada para armazenar cerca de 100 mensagens por grupo em `tests/fixtures/messages.txt`. Esse dataset permitiu análise de padrões sem depender exclusivamente da operação ao vivo.
+
+A análise revelou um conjunto variado de dialetos de grupos com estruturas diferentes, incluindo blocos de preço, títulos, cupons, links, emojis, listas de produtos, avisos de esgotado, mensagens institucionais e outros ruídos.
 
 ## Decisão
 
-Implementar o parser inicial em `src/dealflow/scraper/parser.py`, com foco em normalização, identificação do nome, extração de preço e captura de link.
+Implementar o parser inicial em `src/dealflow/scraper/parser.py` como componente responsável pela interpretação dos campos essenciais a partir de texto normalizado, preservando a mensagem original para auditoria.
 
 Os principais pontos da decisão foram:
 
-- usar normalização de texto para interpretar mensagens sem alterar a versão original;
-- implementar extração de nome a partir da linha onde uma keyword configurada é encontrada;
-- tratar preço de forma resiliente a variações de símbolos e separadores;
-- capturar links preservando o formato original;
-- manter `descricao` no `Deal` com a mensagem original para auditoria;
-- carregar palavras-chave por configuração externa (via `config.py` e `KEYWORDS_PATH`).
+- usar o dataset versionável para guiar a construção do parser e validar os padrões identificados;
+- normalizar texto apenas para facilitar a extração, sem alterar a mensagem original armazenada em `Deal.descricao`;
+- identificar o nome do produto pela linha onde uma keyword relevante aparece;
+- extrair preço e link de forma robusta, mas sem tentar compreender todos os formatos possíveis de mensagem;
+- carregar palavras-chave de forma externa via `config.py` e `KEYWORDS_PATH`, permitindo expansão sem código novo;
+- preservar a mensagem original completa para auditoria e rastreabilidade.
 
 Referências de implementação:
 
@@ -28,15 +30,16 @@ Referências de implementação:
 ## Consequências
 
 - Vantagens:
-  - definiu uma base inicial de extração de promoções;
-  - preservou a mensagem original para auditoria;
-  - facilitou a futura separação entre interpretação e validação;
-  - permitiu evoluir o parser com dados reais.
+  - definiu uma base estável de interpretação de mensagens;
+  - permitiu evoluir o parser a partir de dados reais e versionáveis;
+  - preservou o original para futuros diagnósticos;
+  - deixou o parser mais previsível e menos dependente de formatos específicos.
 
 - Limitações:
-  - o parser inicial não cobre todas as variações existentes;
-  - novas famílias de mensagens ainda precisam ser testadas e adaptadas.
+  - o parser inicial não cobre todos os dialetos e ainda precisa evoluir;
+  - mensagens novas ou muito atípicas continuarão exigindo ajustes.
 
 - Impacto arquitetural:
-  - o parser passou a ser o componente responsável apenas pela interpretação dos campos;
-  - a extração de cupons e as regras de aprovação poderiam ser tratadas em componentes separados.
+  - o parser passou a ser um componente de interpretação clara;
+  - a extração de cupons, preços e links ficou separada das regras de aprovação;
+  - o sistema ficou preparado para validação incremental e para futuras camadas de enriquecimento.
