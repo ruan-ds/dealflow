@@ -12,7 +12,7 @@ A pasta `docs/adr` contém o histórico de decisões arquiteturais. Este arquivo
   - Configuração do projeto Python, dependências e scripts de build/test.
 - `README.md`
   - Visão geral do projeto e instruções de uso.
-- `keywords.json`
+- `keywords_example.json`
   - Lista de palavras-chave usadas pelo parser e filtros.
 - `.env` / `.env.example`
   - Modelo de variáveis de ambiente para autenticação e configuração do projeto.
