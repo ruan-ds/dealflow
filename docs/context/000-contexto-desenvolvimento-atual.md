@@ -2,55 +2,54 @@
 
 ## Contexto
 
-Este ADR documenta o estado de desenvolvimento imediato do projeto. É um ponto de retomada rápido, focado nas últimas áreas mexidas, nos commits recentes e no status atual do fluxo de implementação.
+Este ADR documenta o estado de desenvolvimento imediato do projeto, com foco na evolução recente do parser, testes e no próximo ciclo de implementação.
 
-A pasta `docs/adr` permanece como histórico de decisões arquiteturais. A pasta `docs/context` é o snapshot vivo do estado atual do desenvolvimento.
+A pasta `docs/adr` permanece como histórico de decisões arquiteturais. A pasta `docs/context` é o snapshot vivo do estado atual de desenvolvimento.
 
 ## Decisão
 
-Manter este arquivo como o registro de retomada de trabalho: últimas mudanças, áreas ativas e sugestão de próximo passo. Atualizar sempre que houver um avanço significativo ou mudança de foco.
+Manter este arquivo como registro de retomada ágil: últimas mudanças, diagnóstico atual e plano de próximo passo. Atualizar sempre que houver mudança de foco ou avanço significativo.
 
 ## Últimos commits relevantes
 
-- `46c85d0` — feat(parser): implement deal message parsing pipeline
-  - Alterações em `src/dealflow/scraper/parser.py`, `src/dealflow/filters/rules.py`, `src/dealflow/config/config.py`, `src/dealflow/bot/client.py` e arquivos relacionados.
-  - Inclui melhoria do pipeline de parsing e filtragem de mensagens.
-- `546f35d` — docs(parser): document parser architecture and decisions
-  - Atualiza ADRs existentes, incluindo `docs/adr/000-ideias-futuras-e-todo.md`, `docs/adr/007-parser-validacao-cascata.md` e `docs/adr/008-parser-estrategia-cascata-e-ia-cupons.md`.
-- `4a9d1f7` — test(parser): add parser validation and integration tests
-  - Adiciona `tests/integration/test_parser.py` e `tests/fixtures/messages.txt`.
+- `aa3ebb0` — fix(parser): refine price link and coupon extraction
+  - Ajustes em `src/dealflow/scraper/parser.py` e nas regras de extração para suportar URLs limpas, valores monetários em string e cupom contínuo.
+- `edf5c9d` — docs(parser): document AI coupon extraction
+  - Documenta a separação entre extração local de cupons e fallback/consulta externa de IA.
+- `7faad73` — test(parser): expand extraction and integration coverage
+  - Amplia cobertura de `tests/integration/test_parser.py` para normalização, preço, link, cupons e construção de deals.
 
 ## Áreas de foco atuais
 
-- `parser`: implementação e robustez do parser em `src/dealflow/scraper/parser.py`.
-- `filtros`: regras de validação em cascata em `src/dealflow/filters/rules.py`.
-- `configuração`: centralização de variáveis e paths em `src/dealflow/config/config.py`.
-- `telegram`: integração inicial via `Telethon` em `src/dealflow/bot/client.py`, `src/dealflow/bot/handlers.py` e `src/dealflow/scraper/listener.py`.
-- `persistência`: Google Sheets por OAuth em `src/dealflow/storage/` e definição de `repository` para desacoplamento.
-- `testes`: validação de parser e integração com fixtures reais.
+- `parser`: refinamento da normalização e das funções `extract_link`, `extract_price` e extração de cupons em `src/dealflow/scraper/parser.py`.
+- `cupons`: separação entre extração local de cupom e validação externa de IA em `src/dealflow/scraper/ai_coupon_parser.py`.
+- `testes`: validação de comportamento do parser via `tests/integration/test_parser.py`.
+- `telegram`: integração inicial do cliente Telethon em `src/dealflow/bot/client.py`, com listener e handlers ainda em evolução.
+- `sender`: módulo `src/dealflow/bot/sender.py` ainda não implementado, apontado como próximo passo estratégico.
+- `persistência`: camada Google Sheets em `src/dealflow/storage/` e repositório em `src/dealflow/storage/repository.py`.
 
 ## Estado atual do projeto
 
-- O parser já está implementado, mas ainda precisa de maior cobertura de formatos reais.
-- A validação em cascata foi consolidada como filtro principal antes da extração.
-- A coleta de mensagens via Telegram tem base inicial; o listener e o fluxo de ingestão ainda precisam ser integrados de forma mais completa.
-- A persistência em Google Sheets está documentada e isolada em uma camada de storage.
-- A base de testes está evoluindo para suportar validações de parser e integração.
+- `normalize()` é o responsável pela normalização de Markdown e espaços. A normalização de Markdown não deve ser presumida dentro de `extract_link()`.
+- `extract_link()` já trata links em Markdown e URLs brutas. Ele limpa sufixos como `(Anúncio)` e remove apenas a pontuação final que não faz parte da URL, preservando caracteres internos válidos como `?`, `,`, `[`, `*`, etc.
+- `extract_price()` retorna strings brasileiras de preço e só reconhece valores precedidos por `R$` ou `RS`. A expressão remove espaços antes da busca e normaliza milhares removendo pontos, preservando a vírgula decimal.
+- A base de dados de preço permanece `str` no modelo `Deal`, pois o destino inicial é a planilha e não há necessidade de conversão numérica imediata.
+- O parser detecta corretamente casos como `R$ 1.277` sem capturar textos posteriores como `HDR400`, porque a regex exige o prefixo monetário antes da sequência numérica.
+- A extração de cupons aceita tanto `Cupom` quanto `Cupons`, com regex local apropriada, e está separada da normalização geral. Isso garante extração de formatos como `🪙 Cupom: **`SOAMAZON`**`, `**Cupom:** `SOAMAZON``, `CUPOM: **`LIMPA20`**` e múltiplos cupons em uma linha.
+- A falha `google.genai.errors.ServerError: 500 INTERNAL` foi identificada como um problema externo de serviço IA e não como falha do parser local.
+- Os testes `tests/integration/test_parser.py` cobrem normalização, extração de nome, preço, link, casos com e sem cupom, cupom em maiúsculas, linha de cupom vazia e ausência de dados obrigatórios.
 
 ## Sugestão de próximo passo
 
-A partir do histórico total de ADRs e do estado atual, a próxima ação mais valiosa é:
+Próximo plano: implementar o fluxo de saída de promoções aprovadas e registrar os resultados no Google Sheets.
 
-- Consolidar o fluxo end-to-end de ingestão de mensagens:
-  - garantir que o listener capture mensagens reais;
-  - aplicar validação em cascata;
-  - rodar o parser sobre mensagens aprovadas;
-  - persistir os resultados no repositório/Google Sheets.
-
-Se você indicar outro próximo passo, este arquivo deverá ser atualizado para refletir essa prioridade explicitamente.
+- Completar `src/dealflow/bot/sender.py` para enviar as promoções selecionadas ao grupo de destino configurado.
+- Integrar o envio com a lógica de seleção do pipeline (listener -> validação -> parser -> envio).
+- Garantir persistência das promoções aprovadas no Google Sheets via `src/dealflow/storage/repository.py`.
+- Validar este fluxo com testes de integração que cobrem envio e registro de promoções.
 
 ## Consequências
 
-- Este arquivo serve como guia de retomada imediata e deve ser mantido atualizado sempre que o foco mudar.
-- Ele complementa a pasta `docs/adr` ao fornecer uma visão prática do que está em andamento agora.
-- A sugestão de próximo passo deve ser reavaliada após cada ciclo de desenvolvimento ou revisão de progresso.
+- Este arquivo atua como ponto de retomada imediato e deve ser atualizado sempre que o foco de implementação mudar.
+- Ele complementa a pasta `docs/adr` com um estado corrente do desenvolvimento, incluindo decisões de curto prazo.
+- A sugestão de próximo passo orienta o desenvolvimento para um fluxo completo de captura, processamento e distribuição de promoções.

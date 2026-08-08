@@ -4,7 +4,7 @@
 
 Este ADR documenta a árvore geral do projeto e explica brevemente os principais arquivos, módulos e objetivos. Ele deve ajudar na recuperação de contexto e no entendimento rápido da estrutura do repositório.
 
-A pasta `docs/adr` contém o histórico de decisões arquiteturais. Este arquivo deve permanecer como um resumo do estado atual do código e do propósito de cada área.
+A pasta `docs/adr` contém o histórico de decisões arquiteturais. Este arquivo deve permanecer como um guia estrutural do estado atual do código.
 
 ## Estrutura principal do projeto
 
@@ -12,7 +12,7 @@ A pasta `docs/adr` contém o histórico de decisões arquiteturais. Este arquivo
   - Configuração do projeto Python, dependências e scripts de build/test.
 - `README.md`
   - Visão geral do projeto e instruções de uso.
-- `keywords_example.json`
+- `keywords.json`
   - Lista de palavras-chave usadas pelo parser e filtros.
 - `.env` / `.env.example`
   - Modelo de variáveis de ambiente para autenticação e configuração do projeto.
@@ -24,13 +24,14 @@ A pasta `docs/adr` contém o histórico de decisões arquiteturais. Este arquivo
 - `__init__.py`
   - Marca o pacote `dealflow` como módulo Python.
 - `main.py`
-  - Ponto provável de entrada do aplicativo (ainda pode precisar de implementação completa).
+  - Ponto de entrada previsto do aplicativo; atualmente está vazio e precisa de implementação de fluxo.
 
 ### `config`
 
 - `config.py`
   - Centraliza o carregamento de configurações e paths.
   - Gera valores para Google Sheets, Telegram e keywords.
+  - Exige variáveis de ambiente obrigatórias como `TELEGRAM_API_HASH`, `GOOGLE_SHEETS_ID`, `KEYWORDS_PATH` e `GOOGLE_TOKEN_FILE`.
 
 ### `storage`
 
@@ -39,7 +40,7 @@ A pasta `docs/adr` contém o histórico de decisões arquiteturais. Este arquivo
 - `sheets.py`
   - Interfaces com a API de Google Sheets para leitura e escrita.
 - `repository.py`
-  - Abstrai a persistência de dados, isolando a implementação do storage.
+  - Abstrai a persistência de dados, isolando a implementação da camada de storage.
 
 ### `bot`
 
@@ -48,7 +49,7 @@ A pasta `docs/adr` contém o histórico de decisões arquiteturais. Este arquivo
 - `handlers.py`
   - Define funções de tratamento de mensagens/eventos do Telegram.
 - `sender.py`
-  - Responsável por enviar mensagens de saída para o Telegram (se já implementado).
+  - Ponto de implementação pendente para envio de promoções ao grupo de destino.
 
 ### `scraper`
 
@@ -56,6 +57,8 @@ A pasta `docs/adr` contém o histórico de decisões arquiteturais. Este arquivo
   - Captura mensagens do Telegram em tempo real ou histórico.
 - `parser.py`
   - Extrai campos relevantes de mensagens capturadas, como nome, preço, link e descrição.
+- `ai_coupon_parser.py`
+  - Isola a extração de linhas e cupons utilizando a camada de IA local/externa.
 
 ### `filters`
 
@@ -65,7 +68,9 @@ A pasta `docs/adr` contém o histórico de decisões arquiteturais. Este arquivo
 ### `annotation`
 
 - `models.py`
-  - Define os modelos de dados usados no projeto, incluindo `Deal` e outros tipos.
+  - Define os modelos de dados usados no projeto, incluindo `Deal`.
+  - `Deal.preco` é atualmente `str`, alinhado ao destino em planilha.
+  - `Deal.enviado` indica se a promoção já foi enviada.
 
 ## Testes e fixtures
 
@@ -93,12 +98,13 @@ A pasta `docs/adr` contém o histórico de decisões arquiteturais. Este arquivo
 - Listener de mensagens separado do parser e dos filtros.
 - Validação em cascata para descartar mensagens não relevantes antes de extrair dados.
 - Parser inicial focado em campos essenciais e preservação da mensagem original.
+- Extração de cupons isolada da normalização geral para manter robustez de formatos diversos.
 
 ## Observações importantes
 
 - A pasta `docs/adr` é o histórico de decisão e deve ser consultada para entender o raciocínio por trás de cada escolha.
-- A pasta `context` deve ser atualizada constantemente com o estado de desenvolvimento e o próximo passo sugerido.
-- O arquivo `000-contexto-desenvolvimento-atual.md` deve ser o ponto de entrada para retomada rápida, enquanto `001-contexto-projeto-completo.md` serve como guia estrutural.
+- A pasta `docs/context` deve ser atualizada constantemente com o estado de desenvolvimento e o próximo passo sugerido.
+- O arquivo `000-contexto-desenvolvimento-atual.md` é o ponto de entrada para retomada rápida, enquanto `001-contexto-projeto-completo.md` serve como guia estrutural.
 
 ## Consequências
 
