@@ -3,6 +3,7 @@
 .env.*
 !.env.example
 !keywords_example.json
+!deals.json
 
 # Credentials and sensitive files
 *.json
