@@ -40,7 +40,7 @@ A pasta `docs/adr` contém o histórico de decisões arquiteturais. Este arquivo
 - `sheets.py`
   - Interfaces com a API de Google Sheets para leitura e escrita.
 - `repository.py`
-  - Abstrai a persistência de dados, isolando a implementação da camada de storage.
+  - Abstrai a persistência de dados, isolando a implementação da camada de storage. - Atualmente verifica duplicidade com base em `link_item` na planilha.
 
 ### `bot`
 

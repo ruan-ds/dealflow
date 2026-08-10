@@ -12,12 +12,13 @@ Manter este arquivo como registro de retomada ágil: últimas mudanças, diagnó
 
 ## Últimos commits relevantes
 
-- `aa3ebb0` — fix(parser): refine price link and coupon extraction
-  - Ajustes em `src/dealflow/scraper/parser.py` e nas regras de extração para suportar URLs limpas, valores monetários em string e cupom contínuo.
-- `edf5c9d` — docs(parser): document AI coupon extraction
-  - Documenta a separação entre extração local de cupons e fallback/consulta externa de IA.
-- `7faad73` — test(parser): expand extraction and integration coverage
-  - Amplia cobertura de `tests/integration/test_parser.py` para normalização, preço, link, cupons e construção de deals.
+- `24a7aa5` — feat(repository): add deal duplication checking
+  - Adiciona verificação de duplicidade no repositório usando a planilha Google Sheets como fonte de verdade.
+  - Implementa `DealRepository.exists` em `src/dealflow/storage/repository.py`.
+- `9c41622` — docs(repository): document Google Sheets as duplication source of truth
+  - Documenta a importância de usar a planilha para evitar registros duplicados.
+- `04575b8` — test(repository): add deal duplication coverage
+  - Adiciona cobertura de testes para a lógica de duplicidade do repositório.
 
 ## Áreas de foco atuais
 
@@ -25,8 +26,8 @@ Manter este arquivo como registro de retomada ágil: últimas mudanças, diagnó
 - `cupons`: separação entre extração local de cupom e validação externa de IA em `src/dealflow/scraper/ai_coupon_parser.py`.
 - `testes`: validação de comportamento do parser via `tests/integration/test_parser.py`.
 - `telegram`: integração inicial do cliente Telethon em `src/dealflow/bot/client.py`, com listener e handlers ainda em evolução.
-- `sender`: módulo `src/dealflow/bot/sender.py` ainda não implementado, apontado como próximo passo estratégico.
-- `persistência`: camada Google Sheets em `src/dealflow/storage/` e repositório em `src/dealflow/storage/repository.py`.
+- `sender`: módulo `src/dealflow/bot/sender.py` ainda não implementado, sendo o próximo passo crítico para encaminhamento de promoções ao grupo de destino.
+- `persistência`: camada Google Sheets em `src/dealflow/storage/` e repositório em `src/dealflow/storage/repository.py`, agora com verificação de duplicidade de deals.
 
 ## Estado atual do projeto
 
@@ -38,15 +39,17 @@ Manter este arquivo como registro de retomada ágil: últimas mudanças, diagnó
 - A extração de cupons aceita tanto `Cupom` quanto `Cupons`, com regex local apropriada, e está separada da normalização geral. Isso garante extração de formatos como `🪙 Cupom: **`SOAMAZON`**`, `**Cupom:** `SOAMAZON``, `CUPOM: **`LIMPA20`**` e múltiplos cupons em uma linha.
 - A falha `google.genai.errors.ServerError: 500 INTERNAL` foi identificada como um problema externo de serviço IA e não como falha do parser local.
 - Os testes `tests/integration/test_parser.py` cobrem normalização, extração de nome, preço, link, casos com e sem cupom, cupom em maiúsculas, linha de cupom vazia e ausência de dados obrigatórios.
+- O repositório atualmente verifica duplicidade de `Deal` usando a coluna `link_item` na planilha Google Sheets.
 
 ## Sugestão de próximo passo
 
-Próximo plano: implementar o fluxo de saída de promoções aprovadas e registrar os resultados no Google Sheets.
+Próximo plano: concretizar o fluxo de persistência e encaminhamento de promoções.
 
-- Completar `src/dealflow/bot/sender.py` para enviar as promoções selecionadas ao grupo de destino configurado.
-- Integrar o envio com a lógica de seleção do pipeline (listener -> validação -> parser -> envio).
-- Garantir persistência das promoções aprovadas no Google Sheets via `src/dealflow/storage/repository.py`.
-- Validar este fluxo com testes de integração que cobrem envio e registro de promoções.
+- Implementar `src/dealflow/bot/sender.py` para enviar promoções aprovadas ao `TARGET_GROUP` do Telegram.
+- Integrar o envio ao pipeline de ingestão: listener -> validação -> parser -> deduplicação -> envio.
+- Salvar na planilha Google Sheets apenas promoções únicas aprovadas pelo repositório.
+- Atualizar `src/dealflow/storage/repository.py` para suportar inserção e marcação de `Deal` como enviado, se necessário.
+- Criar testes de integração que validem envio e registro na planilha como fluxo completo.
 
 ## Consequências
 
