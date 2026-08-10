@@ -12,5 +12,3 @@ class Deal:
     link_cupom: str | None
     descricao: str
     origem: str
-    id: str | None = None
-    enviado: bool = False

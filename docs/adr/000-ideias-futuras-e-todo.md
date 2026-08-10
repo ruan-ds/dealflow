@@ -51,7 +51,8 @@ O projeto já possui uma base funcional para a camada de ingestão:
 - palavras-chave carregadas por configuração externa em [src/dealflow/config/config.py](src/dealflow/config/config.py);
 - dataset de mensagens versionável criado em `tests/fixtures/messages.txt` para análise e testes;
 - arquitetura de validação em cascata definida para separar aprovação e extração;
-- decisão documentada de usar IA para extração futura de cupons.
+- decisão documentada de usar IA para extração futura de cupons;
+- verificação de duplicidade de `Deal` por `link_item` implementada e coberta por testes unitários e de integração.
 
 Essas mudanças são justificadas e documentadas em:
 
@@ -85,7 +86,7 @@ As próximas melhorias planejadas para o projeto são:
 
 #### Definir regras iniciais de filtragem
 
-- Filtrar por palavra-chave e duplicidade;
+- Filtrar por palavra-chave e aprimorar duplicidade por link_item;
 - Bloquear ofertas irrelevantes;
 - Identificar mensagens com dados insuficientes.
 
