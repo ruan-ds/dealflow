@@ -70,7 +70,6 @@ A pasta `docs/adr` contém o histórico de decisões arquiteturais. Este arquivo
 - `models.py`
   - Define os modelos de dados usados no projeto, incluindo `Deal`.
   - `Deal.preco` é atualmente `str`, alinhado ao destino em planilha.
-  - `Deal.enviado` indica se a promoção já foi enviada.
 
 ## Testes e fixtures
 
