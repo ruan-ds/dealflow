@@ -54,6 +54,13 @@ O projeto já possui uma base funcional para a camada de ingestão:
 - decisão documentada de usar IA para extração futura de cupons;
 - verificação de duplicidade de `Deal` por `link_item` implementada e coberta por testes unitários e de integração.
 
+#### Persistência e distribuição funcionais
+
+- `DealRepository.save()` implementado para persistir `Deal` no Google Sheets com conversão de preço, data e ordem de colunas alinhada ao modelo;
+- o campo `enviado` foi removido do modelo e da persistência;
+- `src/dealflow/bot/sender.py` implementado para encaminhar mensagens ao grupo de destino, com fallback para envio estruturado de `Deal` quando o forward nativo não for possível;
+- testes de integração validaram tanto o fluxo de persistência quanto o envio real do sender.
+
 Essas mudanças são justificadas e documentadas em:
 
 - [docs/adr/003-persistencia-google-sheets-oauth.md](docs/adr/003-persistencia-google-sheets-oauth.md)
@@ -68,7 +75,7 @@ As próximas melhorias planejadas para o projeto são:
 
 #### Finalizar a integração com Telegram
 
-- implementar o listener de mensagens;
+- integrar o fluxo principal de ingestão, passando mensagem por validações, parser, duplicidade, persistência e envio;
 - definir e preencher `SOURCE_GROUPS` com os canais identificados;
 - preparar o fluxo de recebimento de mensagens para o próximo estágio.
 
