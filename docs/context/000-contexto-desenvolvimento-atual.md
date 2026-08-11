@@ -43,13 +43,10 @@ Manter este arquivo como registro de retomada ágil: últimas mudanças, diagnó
 
 ## Sugestão de próximo passo
 
-Próximo plano: concretizar o fluxo de persistência e encaminhamento de promoções.
+Próximo plano: concretizar o fluxo de persistência e encaminhamento de promoções aprovadas.
 
-- Implementar `src/dealflow/bot/sender.py` para enviar promoções aprovadas ao `TARGET_GROUP` do Telegram.
 - Integrar o envio ao pipeline de ingestão: listener -> validação -> parser -> deduplicação -> envio.
-- Salvar na planilha Google Sheets apenas promoções únicas aprovadas pelo repositório.
-- Atualizar `src/dealflow/storage/repository.py` para suportar inserção e marcação de `Deal` como enviado, se necessário.
-- Criar testes de integração que validem envio e registro na planilha como fluxo completo.
+- Criar testes de integração que validem o fluxo completo de envio e registro na planilha.
 
 ## Consequências
 
