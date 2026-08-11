@@ -1,6 +1,6 @@
 import asyncio
 
-from dealflow.bot.client import get_client
+from dealflow.bot import get_client
 
 
 async def main():
@@ -19,3 +19,6 @@ async def main():
 
 def test_telegram_dialogs():
     asyncio.run(main())
+
+if __name__ == "__main__":
+    test_telegram_dialogs()
