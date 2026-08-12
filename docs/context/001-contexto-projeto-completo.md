@@ -24,7 +24,8 @@ A pasta `docs/adr` contém o histórico de decisões arquiteturais. Este arquivo
 - `__init__.py`
   - Marca o pacote `dealflow` como módulo Python.
 - `main.py`
-  - Ponto de entrada previsto do aplicativo; atualmente está vazio e precisa de implementação de fluxo.
+  - Ponto de entrada do aplicativo.
+  - Implementa a composição das dependências, o loop assíncrono, o registro do listener, o tratamento de mensagens e o logging.
 
 ### `config`
 

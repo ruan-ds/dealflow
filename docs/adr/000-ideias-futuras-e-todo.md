@@ -54,6 +54,17 @@ O projeto já possui uma base funcional para a camada de ingestão:
 - decisão documentada de usar IA para extração futura de cupons;
 - verificação de duplicidade de `Deal` por `link_item` implementada e coberta por testes unitários e de integração.
 
+#### Pipeline inicial operacional
+
+- `main.py` passou a ser o ponto de composição do sistema, conectando `Telegram`, `Rules`, `Parser`, `DealRepository` e `Sender`;
+- `src/dealflow/scraper/listener.py` foi ajustado para apenas registrar o handler de mensagens, deixando o ciclo de vida do cliente no `main`;
+- `Rules.is_candidate()` foi refinado para ser exclusivamente um validador booleano;
+- `Parser.build_deal()` permanece responsável pela construção do `Deal` completo;
+- o fluxo agora verifica duplicidade, persiste o `Deal` no Google Sheets e somente depois envia a promoção ao grupo destino;
+- `DealRepository.save()` mantém a ordem das colunas e converte preço e data para o formato de armazenamento;
+- logging rotativo foi configurado com `dealflow.log` para acompanhar execução e erros sem encerrar o bot;
+- o bot opera em loop contínuo e trata erros de mensagem individual sem derrubar o processo.
+
 #### Persistência e distribuição funcionais
 
 - `DealRepository.save()` implementado para persistir `Deal` no Google Sheets com conversão de preço, data e ordem de colunas alinhada ao modelo;
@@ -73,36 +84,6 @@ Essas mudanças são justificadas e documentadas em:
 
 As próximas melhorias planejadas para o projeto são:
 
-#### Finalizar a integração com Telegram
-
-- integrar o fluxo principal de ingestão, passando mensagem por validações, parser, duplicidade, persistência e envio;
-- definir e preencher `SOURCE_GROUPS` com os canais identificados;
-- preparar o fluxo de recebimento de mensagens para o próximo estágio.
-
-#### Criar execução e logging inicial
-
-- Criar `main.py` como ponto de entrada;
-- Configurar logger para debug e produção;
-- Definir fluxo de inicialização dos módulos.
-
-#### Adicionar persistência em Google Sheets
-
-- Salvar promoções em planilha;
-- Implementar camada de storage em `src/dealflow/storage/sheets.py`;
-- Permitir inspeção manual dos registros.
-
-#### Definir regras iniciais de filtragem
-
-- Filtrar por palavra-chave e aprimorar duplicidade por link_item;
-- Bloquear ofertas irrelevantes;
-- Identificar mensagens com dados insuficientes.
-
-#### Criar testes básicos
-
-- Testar parser e filtros;
-- Cobrir transformação de mensagens em `Deal`;
-- Garantir estabilidade de regras básicas.
-
 #### Documentar CI e qualidade de código
 
 - Adicionar Ruff e validação automática;
@@ -112,11 +93,6 @@ As próximas melhorias planejadas para o projeto são:
 
 - Preparar caminho para banco relacional;
 - Isolar camada de storage para facilitar troca.
-
-#### Criar exemplos e fixtures de desenvolvimento
-
-- Exemplos de mensagens reais;
-- Fixtures para parser e testes de integração.
 
 ### Sugestão
 
