@@ -18,12 +18,12 @@ A arquitetura foi organizada em módulos independentes para facilitar manutenç�
 ## Funcionalidades
 
 - Captura de mensagens de promoções no Telegram
-- Parser inicial com validação em cascata por keyword, preço e link
-- Extração de dados estruturados (preço, cupom, links)
-- Preparação de cupons como etapa futura de IA especializada
-- Dataset versionável de mensagens para refinar o parser e testes
-- Filtros configuráveis por palavra-chave e delegação de regras
-- Persistência em Google Sheets para validação manual
+- Pipeline inicial executável com ingestão, validação, parsing, deduplicação, persistência e envio
+- Bot real em funcionamento com Telegram e Google Sheets integrados
+- Extração de dados estruturados (nome, preço, cupom, links, data, origem)
+- Persistência em Google Sheets como fonte de verdade
+- Filtros configuráveis por palavra-chave e validação determinística
+- Fallback de envio estruturado quando o encaminhamento nativo do Telegram falha
 - Estrutura modular para expansão futura
 
 ## Estrutura do projeto
@@ -41,12 +41,13 @@ A arquitetura foi organizada em módulos independentes para facilitar manutenç�
 
 O sistema separa responsabilidades em camadas:
 
-- `bot`: comunicação com o Telegram;
+- `bot`: comunicação com o Telegram e envio das promoções;
 - `scraper`: extração de dados das mensagens;
 - `filters`: validação de promoções;
 - `storage`: persistência dos registros;
 - `annotation`: definição da entidade `Deal`.
 
+O `main.py` é a composição raiz do pipeline, conectando as abstrações existentes sem criar camadas intermediárias adicionais.
 O parser trabalha com normalização e extração de campos essenciais, enquanto a validação em cascata descarta ruído antes de criar um `Deal`.
 
 ## Requisitos
@@ -77,9 +78,9 @@ uv run dealflow
 ## Fluxo de uso
 
 1. Configure as credenciais do Telegram e do Google Sheets;
-2. Inicie o coletor de mensagens;
-3. Aguarde a captura de promoções;
-4. As ofertas aprovadas são gravadas na planilha e podem ser analisadas.
+2. Inicie o coletor de mensagens com `uv run dealflow`;
+3. Aguarde a captura de promoções candidatas;
+4. As ofertas aprovadas são gravadas na planilha e encaminhadas ao grupo de destino.
 
 ## Exemplo de saída
 
@@ -88,21 +89,23 @@ O sistema gera registros como:
 ```json
 {
   "nome": "Produto Exemplo",
-  "valor": 99.9,
+  "preco": "1277,50",
   "cupom": "PROMO10",
-  "data": "2026-08-06T12:00:00",
+  "data": "2026-08-06T12:00",
   "link_item": "https://example.com/produto",
   "link_cupom": "https://example.com/cupom",
   "descricao": "Oferta especial com frete grátis",
-  "origem": "Grupo Telegram",
-  "id": "abc123",
-  "enviado": false
+  "origem": "Grupo Telegram"
 }
 ```
 
 ## Status do projeto
 
-Este projeto está em fase inicial, com foco em simplicidade e extensibilidade. Novas funcionalidades podem ser adicionadas conforme necessário.
+O pipeline inicial está operacional e validado no ambiente real. O bot já foi lançado no modo de execução contínua, com Telegram recebendo mensagens, Google Sheets como fonte de verdade e envio ao grupo de destino.
+
+A execução real já passou pelo teste de ingestão completa: mensagens candidatas são validadas, transformadas em `Deal`, verificadas contra duplicidade, salvadas no Google Sheets e encaminhadas ao grupo de destino.
+
+O sistema permanece em fase inicial, mas com a primeira camada de persistência e distribuição concluída. Novas funcionalidades podem ser adicionadas conforme necessário.
 
 ## Licença
 

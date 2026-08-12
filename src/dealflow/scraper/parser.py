@@ -1,8 +1,6 @@
 import re
 
-from .ai_coupon_parser import (
-    extract_coupons_from_message
-)
+from .ai_coupon_parser import extract_coupons_from_message
 from dealflow.annotation import Deal
 from dealflow.config import now_sp
 
@@ -47,7 +45,6 @@ class Parser:
 
         return None
 
-  
     def extract_price(self, text: str) -> str | None:
         text = re.sub(r"\s+", "", text)
 
@@ -61,7 +58,6 @@ class Parser:
             return None
 
         return match.group(1).replace(".", "")
-    
 
     def extract_link(self, text: str) -> str | None:
         markdown_match = re.search(

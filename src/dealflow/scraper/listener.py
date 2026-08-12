@@ -1,24 +1,15 @@
-from telethon import events
+from collections.abc import Awaitable, Callable
 
-from dealflow.bot.client import get_client
+from telethon import TelegramClient, events
+from telethon.tl.custom.message import Message
+
 from dealflow.config import SOURCE_GROUPS
 
 
-async def start_listener() -> None:
-    client = get_client()
-
+async def register_listener(
+    client: TelegramClient,
+    handler: Callable[[Message], Awaitable[None]],
+) -> None:
     @client.on(events.NewMessage(chats=SOURCE_GROUPS))
-    async def handler(event):
-        message = event.message
-
-        print("=" * 50)
-        print(f"Grupo: {event.chat.title}")
-        print(f"Data: {message.date}")
-        print(message.text)
-        print("=" * 50)
-
-    await client.start()
-
-    print("Scraper iniciado...")
-
-    await client.run_until_disconnected()
+    async def on_message(event):
+        await handler(event.message)
