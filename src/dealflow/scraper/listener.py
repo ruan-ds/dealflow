@@ -6,7 +6,7 @@ from telethon.tl.custom.message import Message
 from dealflow.config import SOURCE_GROUPS
 
 
-async def register_listener(
+def register_listener(
     client: TelegramClient,
     handler: Callable[[Message], Awaitable[None]],
 ) -> None:

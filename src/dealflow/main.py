@@ -2,6 +2,8 @@ import asyncio
 import logging
 from logging.handlers import RotatingFileHandler
 
+from telethon.tl.custom.message import Message
+
 from dealflow.bot.client import get_client
 from dealflow.bot.sender import Sender
 from dealflow.config import KEYWORDS
@@ -49,19 +51,19 @@ async def main() -> None:
     repository = DealRepository()
     sender = Sender(client)
 
-    async def process_message(event) -> None:
+    async def process_message(message: Message) -> None:
         try:
-            message = event.message
-
             if not message.text:
                 return
 
             if not rules.is_candidate(message.text):
                 return
 
+            chat = await message.get_chat()
+
             deal = parser.build_deal(
                 message=message.text,
-                origem=event.chat.title,
+                origem=chat.title,
                 keywords=KEYWORDS,
             )
 
@@ -92,10 +94,10 @@ async def main() -> None:
 
     await client.run_until_disconnected()
 
+
 def run() -> None:
     asyncio.run(main())
 
 
-
 if __name__ == "__main__":
-    asyncio.run(main())
+    run()
