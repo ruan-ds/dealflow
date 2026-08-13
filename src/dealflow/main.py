@@ -53,16 +53,18 @@ async def main() -> None:
 
     async def process_message(message: Message) -> None:
         try:
-            if not message.text:
+            text = message.text
+
+            if not text:
                 return
 
-            if not rules.is_candidate(message.text):
+            if not rules.is_candidate(text):
                 return
 
             chat = await message.get_chat()
 
             deal = parser.build_deal(
-                message=message.text,
+                message=text,
                 origem=chat.title,
                 keywords=KEYWORDS,
             )
