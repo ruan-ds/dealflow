@@ -51,7 +51,7 @@ A pasta `docs/adr` contém o histórico de decisões arquiteturais. Este arquivo
 - `handlers.py`
   - Define funções de tratamento de mensagens/eventos do Telegram.
 - `sender.py`
-  - Ponto de implementação pendente para envio de promoções ao grupo de destino.
+  - Encaminha promoções ao grupo de destino e realiza, opcionalmente, notificações privadas pela Bot API do Telegram.
 
 ### `scraper`
 

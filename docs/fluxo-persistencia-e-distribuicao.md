@@ -2,7 +2,7 @@
 
 ## Objetivo
 
-Documentar o fluxo funcional já implementado para persistir `Deal` no Google Sheets e encaminhá-lo ao grupo de destino do Telegram.
+Documentar o fluxo funcional já implementado para persistir `Deal` no Google Sheets, encaminhá-lo ao grupo de destino do Telegram e, opcionalmente, notificar o usuário por mensagem privada.
 
 ## Etapas
 
@@ -11,7 +11,9 @@ Documentar o fluxo funcional já implementado para persistir `Deal` no Google Sh
 3. O `Parser` transforma a mensagem válida em um `Deal` completo;
 4. O `DealRepository` verifica duplicidade usando `link_item` no Google Sheets;
 5. Se o `Deal` for novo, o repository o persiste com `save()`;
-6. O `Sender` encaminha a promoção ao grupo de destino.
+6. O `Sender` tenta encaminhar a mensagem original ao grupo de destino;
+7. Se o encaminhamento falhar, o `Sender` envia uma mensagem estruturada como fallback;
+8. Se `TELEGRAM_BOT_TOKEN` e `NOTIFICATION_CHAT` estiverem configurados, o `Sender` envia uma notificação privada resumida pela Bot API.
 
 ## Composição do pipeline
 
@@ -34,4 +36,16 @@ Documentar o fluxo funcional já implementado para persistir `Deal` no Google Sh
 
 - o sender tenta primeiro o encaminhamento nativo com `forward_messages()`;
 - se isso falhar, executa um fallback com `send_deal()` e monta uma mensagem estruturada com os campos principais do `Deal`;
-- erros individuais de envio ou processamento são registrados e não derrubam o bot.
+- erros individuais de envio ou processamento são registrados e não derrubam o bot;
+- a falha da Bot API é registrada sem interromper o processamento principal;
+- a ausência de `NOTIFICATION_CHAT` ou `TELEGRAM_BOT_TOKEN` apenas desabilita a notificação privada.
+
+## Configuração da notificação privada
+
+- `TELEGRAM_BOT_TOKEN` é o token do bot criado pelo BotFather;
+- `NOTIFICATION_CHAT` é opcional e deve conter o ID pessoal do usuário que receberá as notificações;
+- antes de usar o recurso, o usuário deve iniciar uma conversa privada com o bot usando `/start`;
+- `SOURCE_GROUPS` contém os IDs dos canais e grupos monitorados, separados por vírgula e sem espaços;
+- `TARGET_GROUP` continua sendo o destino do encaminhamento feito pelo Telethon.
+
+Sem `NOTIFICATION_CHAT`, o DealFlow continua monitorando, filtrando, persistindo e publicando promoções normalmente, sem enviar notificações privadas.
