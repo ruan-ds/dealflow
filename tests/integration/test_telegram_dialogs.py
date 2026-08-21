@@ -7,8 +7,14 @@ async def main():
     async with get_client() as client:
         print("Grupos disponíveis:\n")
 
+        me = await client.get_me()
+
+        print(f"Seu nome: {me.first_name}")
+        print(f"Seu username: {me.username}")
+        print(f"Seu ID: {me.id}")
+
         async for dialog in client.iter_dialogs():
-            if dialog.is_group or dialog.is_channel:
+            if True:
                 print(
                     f"Nome: {dialog.name}\n"
                     f"ID: {dialog.id}\n"
