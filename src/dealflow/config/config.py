@@ -34,6 +34,11 @@ TELEGRAM_API_ID: int = int(os.getenv("TELEGRAM_API_ID") or "0")
 TELEGRAM_API_HASH: str = get_required_env("TELEGRAM_API_HASH")
 TELEGRAM_BOT_TOKEN: str | None = os.getenv("TELEGRAM_BOT_TOKEN")
 
+NOTIFICATION_CHAT: int | None = (
+    int(os.getenv("NOTIFICATION_CHAT"))
+    if os.getenv("NOTIFICATION_CHAT")
+    else None
+)
 TARGET_GROUP: int = int(os.getenv("TARGET_GROUP") or "0")
 SOURCE_GROUPS: list[int] = [
     int(group.strip())

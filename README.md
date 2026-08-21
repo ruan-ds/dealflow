@@ -24,6 +24,7 @@ A arquitetura foi organizada em módulos independentes para facilitar manutenç�
 - Persistência em Google Sheets como fonte de verdade
 - Filtros configuráveis por palavra-chave e validação determinística
 - Fallback de envio estruturado quando o encaminhamento nativo do Telegram falha
+- Notificação privada opcional pela Bot API do Telegram
 - Estrutura modular para expansão futura
 
 ## Estrutura do projeto
@@ -80,7 +81,14 @@ uv run dealflow
 1. Configure as credenciais do Telegram e do Google Sheets;
 2. Inicie o coletor de mensagens com `uv run dealflow`;
 3. Aguarde a captura de promoções candidatas;
-4. As ofertas aprovadas são gravadas na planilha e encaminhadas ao grupo de destino.
+4. As ofertas aprovadas são gravadas na planilha e encaminhadas ao grupo de destino;
+5. Se a notificação privada estiver configurada, o usuário também recebe um resumo da promoção.
+
+### Notificação privada
+
+A notificação usa a Bot API do Telegram e é opcional. Configure `TELEGRAM_BOT_TOKEN` com o token do bot criado pelo BotFather e `NOTIFICATION_CHAT` com o ID pessoal do destinatário. O usuário precisa iniciar uma conversa privada com o bot usando `/start` antes da primeira notificação.
+
+O encaminhamento para `TARGET_GROUP` continua sendo realizado pelo Telethon. O `Sender` tenta encaminhar a mensagem original e envia uma mensagem formatada quando o encaminhamento falha. Falhas da Bot API são registradas sem interromper o fluxo principal; sem `NOTIFICATION_CHAT`, a notificação privada fica desabilitada.
 
 ## Exemplo de saída
 

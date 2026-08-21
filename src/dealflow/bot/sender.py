@@ -1,10 +1,15 @@
 import logging
 
+import httpx
 from telethon import TelegramClient
 from telethon.tl.custom.message import Message
 
 from dealflow.annotation import Deal
-from dealflow.config import TARGET_GROUP
+from dealflow.config import (
+    NOTIFICATION_CHAT,
+    TARGET_GROUP,
+    TELEGRAM_BOT_TOKEN,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -29,6 +34,7 @@ class Sender:
                 TARGET_GROUP,
                 original_message,
             )
+
         except Exception as exc:
             logger.warning(
                 "Não foi possível encaminhar a mensagem original: %s",
@@ -36,6 +42,46 @@ class Sender:
             )
 
             await self.send_deal(deal)
+
+        try:
+            await self.notify(deal)
+
+        except Exception:
+            logger.exception(
+                "Erro ao enviar notificação da promoção"
+            )
+
+    async def notify(self, deal: Deal) -> None:
+        if not TELEGRAM_BOT_TOKEN or NOTIFICATION_CHAT is None:
+            logger.debug(
+                "Notificação privada desabilitada: configuração incompleta"
+            )
+            return
+
+        url = (
+            "https://api.telegram.org/bot"
+            f"{TELEGRAM_BOT_TOKEN}/sendMessage"
+        )
+
+        text = (
+            "✅ <b>Promoção enviada</b>\n\n"
+            f"<b>{deal.nome}</b>\n"
+            f"💰 R$ {deal.preco}\n"
+            f"📢 {deal.origem}\n"
+            f"🔗 {deal.link_item}"
+        )
+
+        async with httpx.AsyncClient() as client:
+            response = await client.post(
+                url,
+                json={
+                    "chat_id": NOTIFICATION_CHAT,
+                    "text": text,
+                    "parse_mode": "HTML",
+                },
+            )
+
+            response.raise_for_status()
 
     def _format_deal(self, deal: Deal) -> str:
         return (
