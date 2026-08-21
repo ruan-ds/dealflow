@@ -18,6 +18,7 @@ Manter este arquivo como registro de retomada ágil: últimas mudanças, diagnó
 - `Parser` mantém a responsabilidade de normalizar a mensagem, extrair nome, preço, link e cupons e montar o `Deal` completo.
 - O fluxo é: Telegram -> listener -> Rules -> Parser -> Repository/Google Sheets -> Sender.
 - A planilha Google Sheets é a fonte de verdade e a persistência acontece antes do envio.
+- Notificações privadas opcionais podem ser enviadas para um canal/grupo privado antes do envio público ao `TARGET_GROUP`.
 
 ## Estado atual do projeto
 
@@ -61,13 +62,25 @@ Manter este arquivo como registro de retomada ágil: últimas mudanças, diagnó
   - termos muito genéricos podem gerar falsos positivos.
 - A IA fica como evolução futura.
   - o pipeline atual deve tratar primeiro filtros baratos e determinísticos.
+- Notificações privadas foram adicionadas como funcionalidade opcional.
+  - podem ser habilitadas via configuração de ambiente (e.g., `PRIVATE_NOTIFICATION_GROUP`).
+  - permitem validação ou filtro adicional antes do envio público ao `TARGET_GROUP`.
+
+## Últimos commits relevantes
+
+- `c6306be` — feat(notification): add private Telegram deal notifications
+  - Implementa envio opcional de notificações privadas para deal aprovados.
+- `4a7b345` — docs(notification): document optional private notifications
+  - Documenta o comportamento e configuração das notificações privadas.
+- `113295a` — test(telegram): improve dialog discovery and configuration validation
+  - Melhora testes de descoberta de diálogos e validação de configuração Telegram.
 
 ## Sugestão de próximo passo
 
-- Executar o bot em ambiente real controlado.
-- Verificar que promoções válidas são gravadas no Google Sheets e enviadas ao grupo.
-- Confirmar que a mesma promoção não é duplicada pelo `repository.exists()`.
+- Validar o comportamento das notificações privadas em ambiente real.
 - Considerar otimizar `DealRepository` para reutilizar `get_sheet()` apenas depois do primeiro acesso.
+- Analisar a taxa de verdadeiros positivos e falsos positivos das keywords configuradas.
+- Avaliar a necessidade de um filtro de IA em cascata para casos não capturados pelas regras determinísticas.
 - Manter o `main.py` como composition root e evitar abstrações adicionais até o MVP estar validado.
 
 ## Consequências
