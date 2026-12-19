@@ -51,6 +51,12 @@ O sistema separa responsabilidades em camadas:
 O `main.py` é a composição raiz do pipeline, conectando as abstrações existentes sem criar camadas intermediárias adicionais.
 O parser trabalha com normalização e extração de campos essenciais, enquanto a validação em cascata descarta ruído antes de criar um `Deal`.
 
+## Onde o DealFlow roda
+
+Na minha instalação, o DealFlow roda como serviço do systemd em um HP Mini de 2010 com Debian e 2 GB de RAM. Administro o servidor via SSH e posso encerrar a sessão sem interromper o processamento das ofertas.
+
+Documentei a escolha do equipamento e o diagnóstico de uma falha de conexão SSH no [repositório do homelab](https://github.com/ruan-ds/homelab).
+
 ## Requisitos
 
 - Python 3.11+
